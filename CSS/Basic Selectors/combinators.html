@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .raj-family{
+        margin: 2rem;
+        
+    }
+
+    /* Decendant selector - (space) */
+    .box-1 h1{
+        color: red;
+    }
+
+    /* Child Selector - " > " */
+    .box-1>p{
+        font-size: 4rem;
+
+    }
+
+    /* Adjacent Sibling Selector - " + " */
+    .sibling-1+h2{
+        background-color: yellow;
+    }
+    /* General Sibling Selector - " ~ " */
+    .sibling-1~h1{
+        background-color: aqua;
+    }
+
+
+</style>
+<body>
+    
+    <div class="raj-family">
+        <h1>Raj</h1>
+        <h1>Sivani</h1>
+        <p>husband-wife - Head of Family</p>
+        <hr>
+        <div class="sibling-1">
+            <h1>Henry</h1>
+            <h1>Toya</h1>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
+        </div>
+        <h2>Abhi</h2>
+        <h1>Homie Raj</h1>
+        
+        
+    </div>
+    <hr>
+    <hr>
+    <div class="shrey-family">
+        <h1>Patty</h1>
+        <h1>Shrey</h1>
+        <p>husband-wife - Head of Family</p>
+        <hr>
+        <div>
+            <h1>Henry</h1>
+            <h1>Toya</h1>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
+        </div>
+        <h1>Homie Raj</h1>
+        <hr>
+    </div>
+</body>
+</html>

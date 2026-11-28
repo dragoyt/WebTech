@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .main{
+        background: linear-gradient(120deg,black, blue, black);
+        width:100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+    }
+    .submain{
+        background: linear-gradient(120deg,black, blue, black);
+        width:90%;
+        height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        justify-content: space-evenly;
+        border-radius: 50px;
+    }
+    .items{
+        background: linear-gradient(120deg,black, blue, black);
+        width:20%;
+        height: 35vh;
+        justify-content: center;
+        align-items: center;
+        font-size: 9rem;
+        border-radius: 70px;
+        /*box-shadow: ;*/
+
+    }
+
+    /*Rotate*/
+    .rotate>.items:nth-child(1):hover{
+        transform: rotateX(70deg);
+    }
+    .rotate>.items:nth-child(2):hover{
+        transform: rotateX(80deg);
+    }
+    .rotate>.items:nth-child(3):hover{
+        transform: rotateX(70deg);
+    }
+    .rotate>.items:nth-child(4):hover{
+        transform: rotateX(70deg) rotateY(180deg);
+    }
+
+
+</style>
+<body>
+    <div class="main">
+        <!-- Rotate -->
+        <div class="submain rotate">
+            <div class="items">X</div>
+            <div class="items">Y</div>
+            <div class="items">Z</div>
+            <div class="items">XYZ</div>
+        </div>
+
+        <!-- Scale -->
+        <div class="submain scale">
+            <div class="items">X</div>
+            <div class="items">Y</div>
+            <div class="items">Z</div>
+        </div>
+
+        <!-- skew -->
+        <div class="submain skew">
+            <div class="items">X</div>
+            <div class="items">Y</div>
+            <div class="items">Z</div>
+        </div>
+    </div>
+</body>
+</html>
