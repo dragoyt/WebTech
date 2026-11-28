@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="addData()">Add Data</button>
+    <button onclick="removeData()">Remove Data</button>
+    <script>
+        let addData = ()=>{
+            let userResponse = confirm("Do you want to continue?")
+            console.log(userResponse)
+        
+
+            if(userResponse){
+                // Add the data in local storage if condition is true
+                localStorage.setItem("user","Mohan")
+                localStorage.setItem("Age",45)
+                console.log("Data Added Sucessfully")
+            }else{
+                console.log("Data not Added")
+            }
+        }
+        let removeData = ()=>{
+            let userResponse2 = confirm("Do you want to continue?")
+            console.log(userResponse2)
+
+            if(userResponse2) {
+                localStorage.removeItem("username")
+                localStorage.removeItem("Age")
+                alert("Data Removed")
+            }
+            else{
+                console.log("Data not removed!!")
+            }
+        }
+
+    </script>
+</body>
+</html>

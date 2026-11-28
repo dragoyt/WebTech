@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    .wrap{
+        width: 100%;
+        height: 100vh;
+        border: 3px solid black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+    }
+    img{
+        width: 400px;
+        visibility: hidden;
+        border-radius: 24px;
+    }
+    button{
+        width: 20%;
+        height: 40px;
+        border-radius: 50px;
+    }
+</style>
+<body>
+    <div class="wrap">
+        <button onclick="display()">Show</button>
+        <img src="/Users/drago/Downloads/Looking for Traveller.png" alt="" id="imgEle">
+    </div>
+    <script>
+        let display = ()=>{
+            let imageEle = document.querySelector("#imgEle")
+
+            setTimeou(()=>{
+                imageEle.style.visibility = "visible"
+            },1000)
+        }
+    </script>
+</body>
+</html>

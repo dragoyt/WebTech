@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Example 1 -->
+    <button onclick="display()">Promise</button>
+    <script>
+        let display = ()=>{
+            let status = true
+            let promise = new Promise((resolve, reject)=> {
+                if(status === true){
+                    resolve("Date is success")
+                }
+                else{
+                    reject("Date is a Failure")
+                }
+            })
+            promise.then((success) => {
+                console.log(success)
+            }).catch((failure) => {
+                console.log(failure)
+        })
+        }
+    </script>
+    <hr>
+
+    <!-- Example 2 -->
+    <button onclick="display2()">Promise 2</button>
+
+    <script>
+        function display2(){
+            let num = +prompt("Enter the Number")
+            new Promise((resolve,reject)=>{
+                if (num === 0){
+                    resolve("Promise resolved successfully")
+                }
+                else{
+                    reject("Promise Rejected..!!")
+                }
+            }).then((success)=>{
+                console.log("Promise Status:",success)
+            }).catch((failure)=>{
+                console.log("Promise Rejected:",failure)
+            })
+        }
+    </script>
+    <hr>
+    <!-- Example 3 -->
+    <button onclick="display3()">Promise 3</button>
+
+    <script>
+        function display3(){
+            new Promise((resolve,reject)=>{
+                setTimeout(resolve,2000,"Resolve")
+            }).then(success => console.log(success)).catch(fail => console.log(fail)).finally(()=>{
+                console.log("Always executes at end")
+            })
+        }
+    </script>
+</body>
+</html>

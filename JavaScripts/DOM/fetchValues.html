@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> Sign Up</h1>
+    <p>Create an Username:</p>
+    <input type="text" name="" id="name" placeholder="Enter Username" required>
+    <p id="userSub"></p>
+    
+    
+
+    <p>Enter a password:</p>
+    <input type="text" name="" id="pass" placeholder="Enter Password">
+    <p id="passSub"></p>
+    
+    
+
+    <p>Re Enter  Password:</p>
+    <input type="text" name="" id="confpass" placeholder="Confirm Password">
+    <p id="alertText"></p>
+    <p id="repassSub"></p>
+    
+    
+
+    <button onclick="getUserData()">Sign Up</button>
+    <button onclick="">Clear</button> 
+
+    <script>
+        function getUserData(){
+            // fetching the input element
+            let username = document.getElementById("name")
+            let pass = document.getElementById("pass")
+            let repass = document.getElementById("confpass")
+
+            // target the elements to assign
+            let userSubText = document.getElementById("userSub")
+            let passSubText = document.getElementById("passSub")
+            let repassSubText = document.getElementById("repassSub")
+
+            // 
+            let notSamePass = repass.value
+
+
+            repass.textContent = wrongPass
+
+
+            if (pass !== repass){
+                console.log(username.value)
+                console.log(pass.value)
+                console.log(repass.value)
+            }
+            else{
+                console.log("Password Incorrect")
+            }
+
+
+
+        }
+    </script>
+    <!-- Ass -->
+</body>
+</html>

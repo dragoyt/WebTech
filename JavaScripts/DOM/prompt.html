@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 onclick="change()" id="headEle"> PYSPIDERS | BTM</h1>
+    <script>
+        function change(){
+            // Fetching the element with the help of getElementById()
+            let headEle = document.getElementById("headEle")
+
+            // Accessing the HTML Element in console
+            console.log(headEle)
+
+            // Accessing the content of the headEle in console
+            console.log(headEle.textContent)
+
+            // Styling the HTML element with the help of JS
+            headEle.style.color = "orange"
+
+            // Changing the content
+            headEle.textContent = "JSPYDERS | BTM"
+        }
+    </script>
+
+    
+</body>
+</html>

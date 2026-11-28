@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <strong>Select your domain:</strong>
+    <select name="" id="selectEles" onchange="getSelectedDomain()">
+        <option value="" hidden>-----CHOOSE HERE-----</option>
+        <option value="FULL-STACK">FULL-STACK</option>
+        <option value="DATA SCIENCE">DATA SCIENCE</option>
+    </select>
+
+    <h2>Selected Domain: <strong id="domain"></strong></h2>
+    <script>
+        function getSelectedDomain() {
+            let elements = document.querySelector("#selectEles")
+            let updateEle = document.querySelector("#domain")
+            console.log("Selected domain: ", elements.value)
+
+            updateEle.textContent = elements.value
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>   
+</head>
+
+<style>
+    
+</style>
+
+<body>
+    <button onclick="getData()">Get Data</button>
+    <div>
+        <video class="main" src="/Users/drago/Downloads/preview.mp4" width="300px" autoplay muted loop id="vidEle"></video>
+        <br>
+
+        <button class="primary" onclick="preVideo()">Previous</button>
+        <button class="primary" onclick="nextVideo()">Next</button>
+    </div>
+    
+
+    
+    <script>
+
+        function nextVideo(){
+            let vidEle = document.getElementById("vidEle")
+            console.log("vidEle")
+
+            vidEle.src = "/Users/drago/Downloads/liquid-glass-logo-9x16-1440x2560-60fps.mp4"
+
+        }
+        function preVideo(){
+            let nextvidEle = document.getElementById("vidEle")
+
+            vidEle.src = "/Users/drago/Downloads/preview.mp4"
+        }
+        function getData(){
+            let headEle = document.createElement("h1")
+            
+            headEle.textContent = "MacBook Air"
+   
+            document.body.append(headEle)
+        }
+            
+    </script>
+</body>
+</html>

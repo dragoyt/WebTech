@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div id="divEle">
+        <input type="text" placeholder="Enter City Name" id="weatherEle">
+        <button onclick="showWeather()">Show Weather</button>
+    </div>
+    <script>
+        function showWeather(){
+            let weatherEle = document.querySelector("#weatherEle").value
+            let api = fetch(`https://goweather.xyz/v2/weather/${weatherEle}`)
+            let resWeather = document.querySelector("#divEle")
+            // console.log(api)
+            api.then((response)=>{
+                return response.json()
+                // let res = response.json()
+                // console.log(res)
+            }).then((data)=>{
+                console.log(data)
+                resWeather.innerHTML = `
+                <h1>Weather of ${weatherEle}</h1>
+                <h2>Temperature: ${data.temperature}</h2>
+                <h2>Wind: ${data.wind}</h2>
+                <h2>Description: ${data.description}</h2>`
+            }).catch((error)=>{
+                console.log(error)
+            })
+        }
+    </script>
+</body>
+</html>

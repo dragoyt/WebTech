@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> Sign Up</h1>
+    <p>Create an Username:</p>
+    <input class="inpfield" type="text" name="nameField"  placeholder="Enter Username" required>
+    <p id="userSub"></p>
+    
+    
+
+    <p>Enter a password:</p>
+    <input class="inpfield" type="text" name="nameField"  placeholder="Enter Password">
+    <p id="passSub"></p>
+    
+    
+
+    <p>Re Enter  Password:</p>
+    <input class="inpfield" type="text" name="nameField"  placeholder="Confirm Password">
+    <p id="alertText"></p>
+    <p id="repassSub"></p>
+    
+    
+
+    <button onclick="getUserData()">Sign Up</button>
+    <button onclick="">Clear</button> 
+    <hr>
+
+    <h1>Select Your Skills</h1>
+    <input type="checkbox" name="skills" id="" value="Web-Tech">WebTech<label>
+    <input type="checkbox" name="skills" id="" value="Python">Python<label>
+    <input type="checkbox" name="skills" id="" value="SQL">SQL<label>
+    <input type="checkbox" name="skills" id="" value="ReactJs">ReactJs<label>
+    
+
+    <br><br>
+
+    <button onclick="getSkills()">Show Skills</button>
+    <h2>Your Skills: <strong id="yourSkills"></strong></h2>
+
+    <script>
+        let getUserData = ()=>{
+            // let inputFields = document.getElementsByClassName("inpfield")
+
+            // for(let i = 0; i < inputFields.length; i++){
+            //     console.log(inputFields[i].value)
+
+            // }
+
+            let nameFields = document.getElementsByName("nameField")
+
+            for(let i = 0; i < nameFields.length; i++){
+                console.log(nameFields[i].value)
+            }
+
+        }
+
+        let getSkills = ()=>{
+            let allSkills = document.getElementsByName("skills")
+
+            let arr = []
+            for(let i = 0; i< allSkills.length;i++){
+                if(allSkills[i].checked){
+                    console.log(allSkills[i].value)
+                    arr.push(allSkills[i].value)
+                    
+                }
+            }
+            console.log(arr)
+            let yourSkills = document.getElementById("yourSkills")
+
+            yourSkills.textContent = arr
+
+        }
+    </script>
+</body>
+</html>

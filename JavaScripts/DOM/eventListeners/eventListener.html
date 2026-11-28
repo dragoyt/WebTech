@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="headEle" onclick="change()">PYTHON,WEB-TECH,SQL </h1>
+    <script>
+        function change(){
+            let headEle = document.querySelector("#headEle")
+            headEle.textContent = "REACT"
+        }
+        
+
+    </script>
+
+    <!-- Event Listeners -->
+     <!-- 1. onclick -->
+    <hr>
+    <h1 id="headEle2">PYTHON,WEB-TECH,SQL </h1>
+    <script>
+        let headEle2 = document.querySelector("#headEle2")
+        headEle2.addEventListener("click",()=>{
+            headEle2.textContent = "REACT"
+        })
+    </script>
+
+     <!-- 2. dblclick : Double Click -->
+    <hr>
+    <h1 id="headEle3">PYTHON,WEB-TECH,SQL </h1>
+    <script>
+        let headEle3 = document.querySelector("#headEle3")
+        headEle3.addEventListener("dblclick",()=>{
+            headEle3.textContent = "REACT"
+        })
+    </script>
+
+     <!-- 3. keyup -->
+    <!-- <hr>
+    <h1 id="headEle4">PYTHON,WEB-TECH,SQL </h1>
+    <script>
+        let headEle4 = document.querySelector("#headEle4")
+        headEle4.addEventListener("keyup",()=>{
+            headEle4.textContent = "REACT"
+        })
+    </script> -->
+
+     <!-- 4. keydown -->
+    <!-- <hr>
+    <h1 id="headEle5">PYTHON,WEB-TECH,SQL </h1>
+    <script>
+        let headEle5 = document.querySelector("#headEle5")
+        headEle4.addEventListener("keyup",()=>{
+            headEle4.textContent = "REACT"
+        })
+    </script> -->
+
+     <!-- 5. mouseselector -->
+      
+</body>
+</html>
