@@ -3,35 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Weather Forecast</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    
-    <div id="divEle">
-        <input type="text" placeholder="Enter City Name" id="weatherEle">
-        <button onclick="showWeather()">Show Weather</button>
-    </div>
+<body class="app">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <img class="sidebar__logo" src="assets/sidebar__logo.svg" alt="Weather app logo">
+        <button type="button" class="sidebar__action">
+            <img src="assets/icon-button__icon.svg" alt="Change theme">
+        </button>
+    </nav>
+
+    <main class="main">
+        <header class="header">
+            <div class="header__titles">
+                <h1 class="header__title">Weather Forecast</h1>
+                <p class="header__date" id="today-date">--</p>
+            </div>
+            <form class="header__search" id="search-form">
+                <div class="search-field">
+                    <img class="search-field__icon" src="assets/search-field__icon.svg" alt="">
+                    <input class="search-field__input" id="search-input" type="search"
+                           placeholder="Search city" aria-label="Search city" required>
+                </div>
+                <button type="submit" class="button">Search</button>
+            </form>
+        </header>
+
+        <div class="content">
+            <div class="weather">
+                <section class="hero">
+                    <p class="hero__temp" id="hero-temp">--</p>
+                    <div class="hero__details">
+                        <h2 class="hero__city" id="hero-city">--</h2>
+                        <p class="hero__condition" id="hero-condition">--</p>
+                    </div>
+                </section>
+
+                <div class="weather__panel">
+                    <section class="forecast">
+                        <h2 class="forecast__title">3-Day Forecast</h2>
+                        <div class="forecast__list">
+                            <article class="forecast-card forecast-card--active">
+                                <div class="forecast-card__header">
+                                    <div class="forecast-card__titles">
+                                        <h3 class="forecast-card__day">--</h3>
+                                        <p class="forecast-card__date">--</p>
+                                    </div>
+                                    <img class="forecast-card__icon" src="assets/rain.svg" alt="">
+                                </div>
+                                <div class="forecast-card__footer">
+                                    <div class="forecast-card__wind">
+                                        <img class="forecast-card__wind-icon" src="assets/forecast-card__wind-icon.svg" alt="Wind">
+                                        <span class="forecast-card__wind-speed">--</span>
+                                    </div>
+                                    <span class="forecast-card__temp">--</span>
+                                </div>
+                            </article>
+
+                            <article class="forecast-card">
+                                <div class="forecast-card__header">
+                                    <div class="forecast-card__titles">
+                                        <h3 class="forecast-card__day">--</h3>
+                                        <p class="forecast-card__date">--</p>
+                                    </div>
+                                    <img class="forecast-card__icon" src="assets/forecast-card__icon.svg" alt="">
+                                </div>
+                                <div class="forecast-card__footer">
+                                    <div class="forecast-card__wind">
+                                        <img class="forecast-card__wind-icon" src="assets/forecast-card__wind-icon.svg" alt="Wind">
+                                        <span class="forecast-card__wind-speed">--</span>
+                                    </div>
+                                    <span class="forecast-card__temp">--</span>
+                                </div>
+                            </article>
+
+                            <article class="forecast-card">
+                                <div class="forecast-card__header">
+                                    <div class="forecast-card__titles">
+                                        <h3 class="forecast-card__day">--</h3>
+                                        <p class="forecast-card__date">--</p>
+                                    </div>
+                                    <img class="forecast-card__icon" src="assets/forecast-card__icon.svg" alt="">
+                                </div>
+                                <div class="forecast-card__footer">
+                                    <div class="forecast-card__wind">
+                                        <img class="forecast-card__wind-icon" src="assets/forecast-card__wind-icon.svg" alt="Wind">
+                                        <span class="forecast-card__wind-speed">--</span>
+                                    </div>
+                                    <span class="forecast-card__temp">--</span>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="highlights">
+                        <h2 class="highlights__title">Today's Highlight</h2>
+                        <div class="highlights__list">
+                            <article class="chart-card chart-card--temperature">
+                                <h3 class="chart-card__title">Temperature (°C)</h3>
+                                <div class="chart-card__plot" id="temp-chart"></div>
+                            </article>
+                            <article class="chart-card chart-card--wind">
+                                <h3 class="chart-card__title">Wind (km/h)</h3>
+                                <div class="chart-card__plot" id="wind-chart"></div>
+                            </article>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <aside class="aside">
+                <div class="calendar">
+                    <h2 class="calendar__title">Calendar</h2>
+                    <div class="calendar__grid"></div>
+                </div>
+                <div class="aside__units">
+                    <div class="unit-toggle">
+                        <button type="button" class="unit-toggle__option unit-toggle__option--active">°C Celsius</button>
+                        <button type="button" class="unit-toggle__option">°F Fahrenheit</button>
+                    </div>
+                </div>
+                <div class="city-promo">
+                    <img class="city-promo__image" src="assets/city-promo__image.png" alt="Illustration of a house">
+                    <button type="button" class="button button--small city-promo__button">+ Add City</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
     <script>
-        function showWeather(){
-            let weatherEle = document.querySelector("#weatherEle").value
-            let api = fetch(`https://goweather.xyz/v2/weather/${weatherEle}`)
-            let resWeather = document.querySelector("#divEle")
-            // console.log(api)
-            api.then((response)=>{
-                return response.json()
-                // let res = response.json()
-                // console.log(res)
-            }).then((data)=>{
-                console.log(data)
-                resWeather.innerHTML = `
-                <h1>Weather of ${weatherEle}</h1>
-                <h2>Temperature: ${data.temperature}</h2>
-                <h2>Wind: ${data.wind}</h2>
-                <h2>Description: ${data.description}</h2>`
-            }).catch((error)=>{
-                console.log(error)
-            })
+        const searchForm = document.querySelector("#search-form");
+        const searchInput = document.querySelector("#search-input");
+        const cards = document.querySelectorAll(".forecast-card");
+
+        const heroTemp = document.querySelector('#hero-temp');
+        const heroCity = document.querySelector('#hero-city');
+        const heroCondition = document.querySelector('#hero-condition');
+
+        const todayDate = document.querySelector("#today-date");
+        const today = new Date();
+
+        todayDate.textContent = today.toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long"
+        });
+
+        searchForm.addEventListener("submit", event => {
+            event.preventDefault();                 
+
+            const city = searchInput.value.trim();  
+
+            if (city) {                             
+                showWeather(city);
+            }
+        });
+
+        function showWeather(city) {
+            fetch(`https://goweather.xyz/v2/weather/${city}`)
+                .then(response => response.json())
+                .then(data => {
+                    heroTemp.textContent = data.temperature;
+                    heroCity.textContent = city;
+                    heroCondition.textContent = `${data.description} · Wind ${data.wind}`;
+
+                    data.forecast.forEach((item, i) => {
+                        const card = cards[i];
+
+                        card.querySelector(".forecast-card__day").textContent = item.day;
+                        card.querySelector(".forecast-card__temp").textContent = item.temperature;  
+                        card.querySelector(".forecast-card__wind").textContent = item.wind; 
+                    });
+                })
+                .catch(error => console.log(error))
         }
+
+        showWeather("Bengaluru");
     </script>
 </body>
 </html>
